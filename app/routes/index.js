@@ -38,8 +38,9 @@ const index = (app, db) => {
     app.post("/signup", sessionHandler.handleSignup);
     app.get("/learn", isLoggedIn, (req, res) => {
     	const allowedUrls = {
-        	tutorial: "/tutorial",
-        	research: "/research"
+		"/dashboard": "/dashboard",
+        	"/tutorial": "/tutorial",
+       	 	"/research": "/research"
     	};
         const key = req.query.url;
 
