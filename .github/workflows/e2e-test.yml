@@ -41,8 +41,21 @@ jobs:
 
       - name: Start MongoDB
         run: |
-          docker run -d -p 27017:27017 mongo:4.0
-          timeout 60s bash -c 'until nc -z -w 2 localhost 27017 && echo MongoDB ready; do sleep 2; done'
+          docker run -d --name nodegoat-mongo -p 27017:27017 mongo:4.0
+
+          for i in {1..30}; do
+            if docker exec nodegoat-mongo mongo --quiet --eval "db.adminCommand('ping').ok" 2>/dev/null | grep -q 1; then
+              echo "MongoDB is ready!"
+              exit 0
+            fi
+
+            echo "Waiting for MongoDB..."
+            sleep 2
+          done
+
+          echo "MongoDB failed to start"
+          docker logs nodegoat-mongo
+          exit 1
 
       - name: Run E2E test suite
         id: test-suite
