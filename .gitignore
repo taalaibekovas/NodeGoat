@@ -29,3 +29,5 @@ test/e2e/videos/
 
 # ignore Snyk Code scanner files
 .dccache
+# Private SSL/TLS keys
+artifacts/cert/*.key
