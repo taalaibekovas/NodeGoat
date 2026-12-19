@@ -36,6 +36,22 @@ const index = (app, db) => {
     // Signup form
     app.get("/signup", sessionHandler.displaySignupPage);
     app.post("/signup", sessionHandler.handleSignup);
+    app.get("/learn", isLoggedIn, (req, res) => {
+    	const allowedUrls = {
+        	tutorial: "/tutorial",
+        	research: "/research"
+    	};
+        const key = req.query.url;
+
+	if (
+   		typeof key !== "string" ||
+   		!Object.prototype.hasOwnProperty.call(allowedUrls, key)
+	) {
+   		return res.status(400).send("Invalid redirect destination");
+	}
+	const destination = allowedUrls[key];
+	return res.redirect(destination);
+    });
 
     // Logout page
     app.get("/logout", sessionHandler.displayLogoutPage);
@@ -65,13 +81,6 @@ const index = (app, db) => {
     // Memos Page
     app.get("/memos", isLoggedIn, memosHandler.displayMemos);
     app.post("/memos", isLoggedIn, memosHandler.addMemos);
-
-    // Handle redirect for learning resources link
-    app.get("/learn", isLoggedIn, (req, res) => {
-        // Insecure way to handle redirects by taking redirect url from query string
-        return res.redirect(req.query.url);
-    });
-
     // Research Page
     app.get("/research", isLoggedIn, researchHandler.displayResearch);
 

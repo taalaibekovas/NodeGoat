@@ -1,0 +1,8 @@
+rules:
+  - id: dangerous-eval
+    languages:
+      - javascript
+    severity: ERROR
+    message: "Dangerous eval() usage detected. Avoid executing dynamic code."
+    pattern: eval(...)
+
