@@ -29,7 +29,7 @@ jobs:
           semgrep scan \
             --config custom-rules/ \
             --no-git-ignore \
-            custom-rules/test-cases.js
+            .
 
       - name: Upload Semgrep report
         if: always()

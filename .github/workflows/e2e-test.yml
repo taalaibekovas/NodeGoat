@@ -59,8 +59,14 @@ jobs:
 
       - name: Run E2E test suite
         id: test-suite
+        env:
+          NODE_ENV: test
+          ZAP_API_KEY: ""
         run: |
-          NODE_ENV=test npm start -- --silent &
+          export SESSION_SECRET="$(openssl rand -hex 32)"
+          export CRYPTO_KEY="$(openssl rand -hex 32)"
+
+          npm start -- --silent &
           npm run test:ci -- --config video=true
 
       - name: Prepare cypress artifacts

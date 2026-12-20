@@ -31,3 +31,8 @@ test/e2e/videos/
 .dccache
 # Private SSL/TLS keys
 artifacts/cert/*.key
+
+# Local backups and temporary scan reports
+server.js.backup
+server-findings.json
+semgrep-report-after.json
